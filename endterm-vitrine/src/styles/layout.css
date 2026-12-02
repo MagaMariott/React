@@ -1,0 +1,369 @@
+/* The frame around every page: header, navigation, PWA strips, main area, footer. */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: var(--radius-small);
+  background: var(--brass);
+  color: var(--ink);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 10px max(16px, env(safe-area-inset-left)) 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.site-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: var(--content);
+  margin: 0 auto;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.wordmark:hover {
+  color: var(--brass-soft);
+}
+
+.wordmark-mark {
+  width: 18px;
+  height: 22px;
+  border: 2px solid var(--brass);
+  border-bottom-width: 5px;
+  background: linear-gradient(var(--accent), var(--accent)) center 80% / 6px 8px no-repeat;
+}
+
+.net-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px;
+  border: 1px solid rgba(243, 238, 228, 0.3);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.net-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6fbf8f;
+}
+
+.net-pill.is-offline {
+  border-color: #e9b44c;
+  color: #f6d48d;
+}
+
+.net-pill.is-offline::before {
+  background: #e9b44c;
+}
+
+.site-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-toggle {
+  display: none;
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 1px solid rgba(243, 238, 228, 0.45);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  max-width: var(--content);
+  margin: 6px auto 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.nav-links a,
+.nav-button,
+.nav-muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: rgba(243, 238, 228, 0.82);
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-muted {
+  cursor: default;
+  color: rgba(243, 238, 228, 0.55);
+}
+
+.nav-links a:hover,
+.nav-button:hover {
+  color: #fff;
+}
+
+.nav-links a.active {
+  border-bottom-color: var(--brass);
+  color: #fff;
+}
+
+.nav-links a.nav-cta {
+  color: var(--brass-soft);
+}
+
+.nav-links a[href$="/profile"] {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brass);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.pwa-banners {
+  display: grid;
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  font-size: 0.93rem;
+  text-align: center;
+}
+
+.strip button {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-small);
+  background: transparent;
+  cursor: pointer;
+}
+
+.strip button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.strip-offline {
+  background: var(--amber-soft);
+  color: #4d3305;
+}
+
+.strip-offline a {
+  color: inherit;
+}
+
+.strip-update {
+  background: var(--green-soft);
+  color: #17402d;
+}
+
+.strip-install {
+  background: var(--blue-soft);
+  color: #1f3550;
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 16px max(16px, calc((100% - var(--content)) / 2 + 16px));
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.site-footer-build {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.page {
+  display: grid;
+  gap: 24px;
+  /* Without this, a long word or a wide table makes a grid column wider than the screen. */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-head {
+  display: grid;
+  gap: 8px;
+}
+
+.section-title {
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-link {
+  margin-top: 10px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.tabs a {
+  padding: 10px 14px;
+  margin-bottom: -1px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.tabs a.active {
+  border-color: var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose {
+  max-width: 760px;
+}
+
+.prose h2 {
+  margin-top: 8px;
+}
+
+.prose ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+}
+
+@media (max-width: 860px) {
+  .site-header {
+    position: static;
+    padding-bottom: 10px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* The menu folds away behind the Menu button. */
+  .nav {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 10px;
+    border-top: 1px solid rgba(243, 238, 228, 0.2);
+  }
+
+  .nav.is-open {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    white-space: normal;
+  }
+
+  .nav-account {
+    border-top: 1px solid rgba(243, 238, 228, 0.2);
+  }
+
+  .nav-links a,
+  .nav-button,
+  .nav-muted {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 4px;
+    border-bottom: 0;
+    border-left: 3px solid transparent;
+    padding-left: 12px;
+  }
+
+  .nav-links a.active {
+    border-left-color: var(--brass);
+  }
+
+  .nav-links a[href$="/profile"] {
+    max-width: none;
+  }
+
+  .site-main {
+    padding-top: 20px;
+  }
+}

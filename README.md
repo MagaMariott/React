@@ -1,6 +1,6 @@
 # React
 
-Course labs and the midterm.
+Course labs, the midterm, and the end-term project.
 
 | Lab | Folder | What it is |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Course labs and the midterm.
 | 07 PWA | [lab-05-routes](lab-05-routes) | Installable app shell, offline page, and runtime API caching |
 | 08 Redux | [lab-05-routes](lab-05-routes) | Sign list, detail, and stats in Redux Toolkit |
 | Night Exchange | [night-exchange](night-exchange) | A midnight switchboard where you patch callers to places |
+| End-term: Vitrine | [endterm-vitrine](endterm-vitrine) | A museum depot and exhibition planner: catalogue, exhibition CRUD, placements, accounts, PWA |
 
 Deployed introduction: https://magamariott.github.io/React/
 
@@ -26,3 +27,5 @@ Deployed sign deck: https://magamariott.github.io/React/signs/
 Deployed sign routes: https://magamariott.github.io/React/routes/
 
 Deployed night exchange: https://magamariott.github.io/React/exchange/
+
+Deployed end-term project (Vitrine): https://magamariott.github.io/React/vitrine/

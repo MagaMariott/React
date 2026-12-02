@@ -1,0 +1,424 @@
+/* Layout that belongs to one page. */
+
+/* Home */
+.home {
+  gap: 36px;
+}
+
+.hero {
+  display: grid;
+  gap: 14px;
+  padding: 28px 0 8px;
+  border-bottom: 3px double var(--line-strong);
+  padding-bottom: 28px;
+}
+
+.hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 16px 16px 58px;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+}
+
+.steps p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.home-columns {
+  display: grid;
+  gap: 32px;
+}
+
+.home-columns .plain-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mini-exhibition {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+}
+
+.mini-exhibition h3 a {
+  color: var(--ink);
+}
+
+/* Catalogue */
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.results-count {
+  font-weight: 600;
+}
+
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--gap);
+}
+
+/* Artifact page */
+.back-link {
+  justify-self: start;
+}
+
+.detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.detail-head > div {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 260px;
+  justify-items: start;
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-columns {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.detail-columns > section {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.detail-description {
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.detail-side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Exhibitions */
+.exhibition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--gap);
+  list-style: none;
+}
+
+.exhibition-card,
+.exhibition-summary {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  align-content: start;
+}
+
+.exhibition-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.exhibition-card h2 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.exhibition-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exhibition-card .card-actions {
+  margin-top: 4px;
+}
+
+.exhibition-detail {
+  display: grid;
+  gap: 28px;
+}
+
+.exhibition-summary h2 {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+}
+
+.exhibition-note {
+  padding-left: 12px;
+  border-left: 3px solid var(--brass);
+  color: var(--ink-soft);
+}
+
+.meter-pair {
+  display: grid;
+  gap: 12px;
+}
+
+/* Dashboard */
+.dashboard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.dashboard-controls .filter {
+  min-width: 200px;
+}
+
+.breakdown-grid {
+  display: grid;
+  gap: var(--gap);
+  margin: var(--gap) 0;
+}
+
+.breakdown {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  align-content: start;
+}
+
+.breakdown ul {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+
+.bar-link {
+  display: grid;
+  grid-template-columns: minmax(96px, 34%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 6px;
+  border-radius: var(--radius-small);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bar-link:hover {
+  background: var(--brass-soft);
+  color: var(--ink);
+}
+
+.bar-label {
+  font-size: 0.92rem;
+}
+
+.bar-track {
+  height: 12px;
+  border-radius: 2px;
+  background: #e5dccb;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.bar-value {
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.bar-value small {
+  color: var(--muted);
+}
+
+.meter-list {
+  gap: 14px !important;
+}
+
+.meter-list li {
+  display: grid;
+  gap: 4px;
+}
+
+/* Study list */
+.shortlist {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.shortlist-entry {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+}
+
+.shortlist-entry-body {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.shortlist-entry h2 {
+  font-size: 1.2rem;
+}
+
+.shortlist-entry h2 a {
+  color: var(--ink);
+}
+
+.shortlist-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  align-items: end;
+}
+
+.shortlist-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.import-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border-color: var(--brass);
+}
+
+/* Profile */
+.profile-grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* Login and signup */
+.auth-page {
+  justify-items: center;
+}
+
+.auth-card {
+  display: grid;
+  gap: 14px;
+  width: min(440px, 100%);
+  padding: 24px 20px;
+}
+
+.auth-card form {
+  display: grid;
+  gap: 14px;
+}
+
+.auth-switch {
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Offline and 404 */
+.offline-status {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 16px;
+}
+
+.not-found {
+  justify-items: center;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.not-found .lede {
+  margin: 0 auto;
+}
+
+.not-found .hero-actions {
+  justify-content: center;
+}
+
+.empty-case {
+  width: 84px;
+  height: 104px;
+  border: 3px solid var(--ink);
+  border-bottom-width: 14px;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center 96% / 40px 3px no-repeat;
+}
+
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .meter-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shortlist-form {
+    grid-template-columns: 190px minmax(0, 1fr) auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .home-columns,
+  .breakdown-grid,
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  }
+}
