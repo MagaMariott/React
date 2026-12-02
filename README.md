@@ -13,6 +13,7 @@ Course labs and the midterm.
 | 06 Auth and caching | [lab-05-routes](lab-05-routes) | Firebase email/Google sign-in and a cached sign service on the routes app |
 | 07 PWA | [lab-05-routes](lab-05-routes) | Installable app shell, offline page, and runtime API caching |
 | 08 Redux | [lab-05-routes](lab-05-routes) | Sign list, detail, and stats in Redux Toolkit |
+| Night Exchange | [night-exchange](night-exchange) | A midnight switchboard where you patch callers to places |
 
 Deployed introduction: https://magamariott.github.io/React/
 
@@ -23,3 +24,5 @@ Deployed ledger: https://magamariott.github.io/React/ledger/
 Deployed sign deck: https://magamariott.github.io/React/signs/
 
 Deployed sign routes: https://magamariott.github.io/React/routes/
+
+Deployed night exchange: https://magamariott.github.io/React/exchange/
