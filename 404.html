@@ -4,15 +4,25 @@
     <meta charset="UTF-8" />
     <title>Page not found</title>
     <script>
+      // One 404 page serves the whole site. For the two apps that use the History API it
+      // saves the requested address and opens the app, which restores it (see index.html).
       (function () {
+        var apps = [
+          { base: "/React/vitrine", key: "vitrinePath" },
+          { base: "/React/routes", key: "signRoutesPath" },
+        ];
         var path = location.pathname;
-        var inApp = path === "/React/routes" || path.indexOf("/React/routes/") === 0;
-        var isRoot = path === "/React/routes" || path === "/React/routes/";
-        if (!inApp || isRoot) return;
-        try {
-          sessionStorage.setItem("signRoutesPath", path + location.search + location.hash);
-        } catch (error) {}
-        location.replace("/React/routes/");
+        for (var i = 0; i < apps.length; i += 1) {
+          var base = apps[i].base;
+          var inApp = path === base || path.indexOf(base + "/") === 0;
+          var isRoot = path === base || path === base + "/";
+          if (!inApp || isRoot) continue;
+          try {
+            sessionStorage.setItem(apps[i].key, path + location.search + location.hash);
+          } catch (error) {}
+          location.replace(base + "/");
+          return;
+        }
       })();
     </script>
     <style>
@@ -32,8 +42,10 @@
     <p>That address is not on this site.</p>
     <ul>
       <li><a href="/React/">Introduction</a></li>
+      <li><a href="/React/vitrine/">Vitrine</a></li>
       <li><a href="/React/routes/">Sign routes</a></li>
       <li><a href="/React/signs/">Sign deck</a></li>
+      <li><a href="/React/exchange/">Night Exchange</a></li>
       <li><a href="/React/dashboard/">Night watch</a></li>
       <li><a href="/React/ledger/">Cage ledger</a></li>
     </ul>
